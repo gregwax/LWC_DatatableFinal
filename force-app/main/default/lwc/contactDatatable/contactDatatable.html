@@ -1,0 +1,33 @@
+<template>
+    <lightning-button label="Trigger Inline Edit" onclick={triggerInlineEdit}></lightning-button>
+    <br /><br />
+    <div style="height: 500px;">
+        <c-lib-datatable
+            key-field="Id"
+            aria-labelledby="tableHeading tableDescription"
+            data={contacts}
+            columns={contactColumns}
+            onrowaction={handleRowAction}
+            onsort={handleSort}
+            sorted-by={sortedBy}
+            sorted-direction={sortedDirection}
+            default-sort-direction={defaultSortDirection}
+            onheaderaction={handleHeaderAction}
+            show-row-number-column
+            column-widths-mode="auto"
+            selected-rows={selectedRows}
+            onrowselection={handleRowSelection}
+            is-loading={isLoading}
+            enable-infinite-loading={enableInfiniteLoading}
+            draft-values={draftValues}
+            onloadmore={loadContacts}
+            oncancel={handleCancel}
+            oncellchange={handleCellUpdate}
+            onsave={handleSave}
+            errors={errors}
+            onresize={handleResize}>
+        </c-lib-datatable>
+    </div>
+    <span id="tableHeading">Contacts Datatable</span>
+    <span id="tableDescription"> View and Edit Contacts</span>
+</template>

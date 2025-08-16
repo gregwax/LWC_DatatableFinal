@@ -1,0 +1,15 @@
+.zeroPadding {
+    padding: 0;
+}
+.inlinePopover {
+    bottom: 0;
+    top: 0;
+    left: 0;
+    width: max-content;
+}
+.bottomPopover {
+    bottom: auto;
+    top: 1.8rem;
+    left: 0rem;
+    width: max-content;
+}

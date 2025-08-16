@@ -1,0 +1,64 @@
+<template>
+    <template lwc:if={readOnly}>
+        <lightning-layout horizontal-align="spread">
+            <lightning-layout-item class="slds-var-p-around_x-small">
+                {value}
+            </lightning-layout-item>
+            <lightning-layout-item class="slds-var-p-around_x-small">
+                <lightning-button-icon
+                    icon-name="utility:edit"
+                    alternative-text="Edit"
+                    title="Edit"
+                    size="small"
+                    variant="bare"
+                    onclick={makePicklistEditable}>
+                    <label>Edit</label>
+                </lightning-button-icon>
+            </lightning-layout-item>
+        </lightning-layout>
+    </template>
+    <template lwc:else>
+        <form onsubmit={handleSubmit}>
+            <div tabindex="-1" onfocusout={makePicklistReadOnly} data-name="picklistContainer">
+                <section aria-describedby="lib-picklist-dialog-body" class={popoverSectionStyle} role="dialog">
+                    <div class={popoverBodyStyle} id="lib-picklist-dialog-body">
+                        <lightning-combobox
+                            name={name}
+                            label={label}
+                            value={value}
+                            placeholder={placeholder}
+                            options={options}
+                            onchange={handleChange}
+                            variant={variant}>
+                        </lightning-combobox>
+                        <template lwc:if={showCheckboxToUpdateSelectedRecords}>
+                            <lightning-input
+                                type="checkbox"
+                                label={checkboxLabel}
+                                name="updateMultipleRecords"
+                                checked={updateSelectedRecords}
+                                onclick={handleUpdateSelectedRecords}
+                                class="slds-var-p-top_small">
+                            </lightning-input>
+                        </template>
+                    </div>
+                    <template lwc:if={showCheckboxToUpdateSelectedRecords}>
+                        <footer class="slds-popover__footer">
+                            <lightning-layout horizontal-align="end">
+                                <lightning-layout-item class="slds-var-p-around_xxx-small">
+                                    <lightning-button name="cancelPopoverButton" label="Cancel" onclick={cancelUpdates}></lightning-button>
+                                </lightning-layout-item>
+                                <lightning-layout-item class="slds-var-p-around_xxx-small">
+                                    <lightning-button type="submit" name="savePopoverButton" label="Apply" variant="brand"></lightning-button>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </footer>
+                    </template>
+                    <template lwc:else>
+                        <button type="submit" aria-hidden="true" tabindex="-1" value="save" class="slds-hide picklistFormSubmitButton"></button>
+                    </template>
+                </section>
+            </div>
+        </form>
+    </template>
+</template>
